@@ -324,6 +324,116 @@
   box-shadow: 0 8px 30px var(--accent-glow);
 }
 
+/* 套餐卡：光感跟随 + 可点击展开 */
+.svc-plan {
+  cursor: pointer;
+}
+.svc-plan:hover .svc-card__border {
+  opacity: 1;
+}
+.svc-plan.is-open {
+  transform: translateY(-5px);
+  border-color: rgba(var(--accent-rgb), 0.5);
+}
+.svc-plan__features {
+  margin: 26px 0 22px;
+}
+
+/* 可展开详情：默认折叠，展开时滑出 */
+.svc-plan__detail {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.45s var(--ease), opacity 0.4s var(--ease);
+}
+.svc-plan__detail.is-open {
+  max-height: 720px;
+  opacity: 1;
+}
+.svc-plan__detail-inner {
+  padding-top: 2px;
+}
+.svc-plan__fit {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--text-1);
+  padding: 10px 14px;
+  border-left: 2px solid var(--accent);
+  background: rgba(var(--accent-rgb), 0.06);
+  border-radius: 0 8px 8px 0;
+}
+.svc-plan__inc-label {
+  margin-top: 20px;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.12em;
+  color: var(--text-3);
+}
+.svc-plan__includes {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.svc-plan__includes li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-1);
+}
+.svc-plan__includes li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+.svc-plan__example {
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--text-2);
+  font-style: italic;
+}
+.svc-plan__note {
+  margin-top: 12px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--text-3);
+}
+.svc-plan__delivery {
+  margin-top: 18px;
+  padding: 12px 0 4px;
+  border-top: 1px dashed var(--line-strong);
+  font-size: 13px;
+  font-family: var(--font-mono);
+  color: var(--text-2);
+}
+
+/* 底部：展开提示 + 下单按钮 */
+.svc-plan__foot {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.svc-plan__toggle {
+  text-align: center;
+  font-size: 13px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  opacity: 0.85;
+  transition: opacity 0.3s var(--ease);
+}
+.svc-plan:hover .svc-plan__toggle {
+  opacity: 1;
+}
+
 /* 流程 */
 .svc-steps {
   margin-top: 50px;

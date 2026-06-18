@@ -1,9 +1,11 @@
+import { useState } from 'react'
 import { SERVICE, PROFILE } from '../data.js'
 import { useReveal } from '../hooks/useReveal.js'
 import './ServicePage.css'
 
 export default function ServicePage() {
   const ref = useReveal({ stagger: true, step: 0.08 })
+  const [openPlan, setOpenPlan] = useState(null)
 
   const handleMove = (e) => {
     const el = e.currentTarget
@@ -18,8 +20,8 @@ export default function ServicePage() {
       <header className="svc-nav">
         <div className="svc-nav__inner container">
           <span className="svc-nav__brand">✦ {SERVICE.brand}</span>
-          <a href={PROFILE.emailUrl} target="_blank" rel="noopener noreferrer" className="svc-nav__cta">
-            立即咨询
+          <a href="#svc-contact" className="svc-nav__cta">
+            联系我
           </a>
         </div>
       </header>
@@ -65,32 +67,67 @@ export default function ServicePage() {
       {/* 套餐 */}
       <section className="svc-sec container" id="svc-plans">
         <h2 className="svc-sec__title reveal">套餐与价格</h2>
-        <p className="svc-sec__sub reveal">先看效果，满意再付。早期合作，价格从优。</p>
+        <p className="svc-sec__sub reveal">先看效果，满意再付。早期合作，价格从优。点卡片看详情。</p>
         <div className="svc-plans">
-          {SERVICE.plans.map((plan) => (
-            <article
-              key={plan.name}
-              className={`svc-plan reveal ${plan.highlight ? 'svc-plan--hot' : ''}`}
-              onMouseMove={handleMove}
-            >
-              <span className="svc-card__border" />
-              {plan.highlight && <span className="svc-plan__badge">最受欢迎</span>}
-              <div className="svc-plan__name">{plan.name}</div>
-              <div className="svc-plan__price">
-                <span className="svc-plan__num">¥{plan.price}</span>
-                <span className="svc-plan__unit">起</span>
-              </div>
-              <div className="svc-plan__desc">{plan.desc}</div>
-              <ul className="svc-plan__features">
-                {plan.features.map((f) => (
-                  <li key={f}>{f}</li>
-                ))}
-              </ul>
-              <a href={PROFILE.emailUrl} target="_blank" rel="noopener noreferrer" className="svc-plan__btn">
-                选这个
-              </a>
-            </article>
-          ))}
+          {SERVICE.plans.map((plan, i) => {
+            const open = openPlan === i
+            return (
+              <article
+                key={plan.name}
+                className={`svc-plan ${plan.highlight ? 'svc-plan--hot' : ''} ${open ? 'is-open' : ''}`}
+                onMouseMove={handleMove}
+                onClick={() => setOpenPlan(open ? null : i)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setOpenPlan(open ? null : i))}
+              >
+                <span className="svc-card__border" />
+                {plan.highlight && <span className="svc-plan__badge">最受欢迎</span>}
+                <div className="svc-plan__name">{plan.name}</div>
+                <div className="svc-plan__price">
+                  <span className="svc-plan__num">¥{plan.price}</span>
+                  <span className="svc-plan__unit">起</span>
+                </div>
+                <div className="svc-plan__desc">{plan.desc}</div>
+                <ul className="svc-plan__features">
+                  {plan.features.map((f) => (
+                    <li key={f}>{f}</li>
+                  ))}
+                </ul>
+
+                {/* 可展开详情 */}
+                <div className={`svc-plan__detail ${open ? 'is-open' : ''}`}>
+                  <div className="svc-plan__detail-inner">
+                    <div className="svc-plan__fit">适合：{plan.detail.fit}</div>
+                    <div className="svc-plan__inc-label">具体包含</div>
+                    <ul className="svc-plan__includes">
+                      {plan.detail.includes.map((it) => (
+                        <li key={it}>{it}</li>
+                      ))}
+                    </ul>
+                    <div className="svc-plan__example">{plan.detail.example}</div>
+                    <div className="svc-plan__note">{plan.detail.note}</div>
+                    <div className="svc-plan__delivery">{plan.detail.delivery}</div>
+                  </div>
+                </div>
+
+                <div className="svc-plan__foot">
+                  <span className="svc-plan__toggle">
+                    {open ? '收起 ↑' : '展开详情 ↓'}
+                  </span>
+                  <a
+                    href={PROFILE.emailUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="svc-plan__btn"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    选这个
+                  </a>
+                </div>
+              </article>
+            )
+          })}
         </div>
       </section>
 
@@ -122,7 +159,7 @@ export default function ServicePage() {
       </section>
 
       {/* 联系收尾 */}
-      <section className="svc-cta container">
+      <section className="svc-cta container" id="svc-contact">
         <h2 className="svc-cta__title reveal">聊聊你的需求</h2>
         <p className="svc-cta__note reveal">{SERVICE.contactNote}</p>
         <div className="svc-cta__actions reveal">
@@ -131,7 +168,7 @@ export default function ServicePage() {
           </a>
         </div>
         <p className="svc-cta__contact reveal">
-          邮箱：{PROFILE.email}
+          邮箱：{PROFILE.email}　·　微信：{PROFILE.wechat}
         </p>
       </section>
 
